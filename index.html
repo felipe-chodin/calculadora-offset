@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculadora: Simulação para impressão Offset</title>
+<title>Calculadora Ipsis Offset</title>
 <style>
 :root{
   --bg:#f2f0ec;--surface:#fff;--surface2:#f8f7f4;
@@ -34,9 +34,8 @@ h1{font-size:21px;font-weight:600;letter-spacing:-.3px}
 .field-label{font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
 .field-label span{font-size:13px;font-weight:500;color:var(--text);text-transform:none;letter-spacing:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer;height:4px;margin-top:4px}
-input[type=text]{width:100%;border:1px solid var(--border);border-radius:var(--r-sm);padding:7px 10px;font-size:14px;font-family:inherit;color:var(--text);background:var(--surface2);outline:none;transition:border .15s}
-input[type=text]:focus{border-color:var(--blue-mid);background:#fff}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pill{padding:0 12px;height:var(--pill-h);border-radius:var(--r-sm);border:1px solid var(--border);background:var(--surface2);color:var(--text2);font-size:13px;cursor:pointer;transition:all .12s;display:inline-flex;align-items:center;white-space:nowrap;font-family:inherit}
 .pill:hover{border-color:var(--blue);color:var(--blue)}
@@ -65,21 +64,18 @@ input[type=text]:focus{border-color:var(--blue-mid);background:#fff}
 .total-pgs strong{color:var(--text)}
 hr{border:none;border-top:1px solid var(--border2);margin:20px 0}
 .results{margin-top:20px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
-.card-title{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
-.price-table{width:100%;border-collapse:collapse;font-size:13px}
-.price-table th{text-align:left;font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.04em;text-transform:uppercase;padding:4px 8px 8px;border-bottom:1px solid var(--border2)}
-.price-table td{padding:7px 8px;border-bottom:1px solid var(--border2)}
-.price-table tr:last-child td{border-bottom:none}
-.price-table td:not(:first-child){text-align:right}
-.price-table th:not(:first-child){text-align:right}
-.price-table .tiragem-val{font-weight:600;color:var(--text)}
-.price-table .unit-val{font-size:15px;font-weight:600;color:var(--blue)}
-.price-table .total-val{font-weight:600}
-.price-table .detail{font-size:11px;color:var(--text3)}
-.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.res-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+.res-label{font-size:12px;color:var(--text2);margin-bottom:4px}
+.res-val{font-size:34px;font-weight:600;color:var(--text);letter-spacing:-.5px}
+.res-sub{font-size:12px;color:var(--text3);margin-top:4px}
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px;margin-top:6px}
 .b-green{background:var(--green-bg);color:var(--green)}
 .b-amber{background:var(--amber-bg);color:var(--amber)}
+.b-red{background:var(--red-bg);color:var(--red)}
+.b-blue{background:var(--blue-bg);color:var(--blue)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.card-title{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
 .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .bar-lbl{font-size:12px;color:var(--text2);width:110px;flex-shrink:0}
 .bar-bg{flex:1;background:var(--bg);border-radius:3px;height:7px;overflow:hidden}
@@ -95,46 +91,8 @@ canvas{display:block;width:100%}
 .sum-row{display:flex;justify-content:space-between;padding:4px 0;font-size:13px}
 .sum-row.total{font-weight:600;border-top:1px solid var(--border2);margin-top:4px;padding-top:8px}
 .sum-key{color:var(--text2)}
-.btn-pdf{display:flex;align-items:center;gap:8px;padding:0 20px;height:40px;border-radius:var(--r-sm);border:none;background:var(--blue);color:#fff;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:opacity .15s;margin-left:auto}
-.btn-pdf:hover{opacity:.88}
-.toolbar{display:flex;justify-content:flex-end;margin-bottom:12px}
-
-/* ── PRINT ─────────────────────────────── */
-@media print{
-  .page{display:none!important}
-  #print-area{display:block!important}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-#print-area{display:none}
-
-/* Print area styles */
-.prt{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:12px;color:#1a1916;max-width:700px;margin:0 auto;padding:24px}
-.prt-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #1a1916}
-.prt-logo{font-size:22px;font-weight:700;letter-spacing:-.5px}
-.prt-logo small{display:block;font-size:11px;font-weight:400;color:#6b6760;margin-top:2px}
-.prt-meta{text-align:right;font-size:11px;color:#6b6760;line-height:1.6}
-.prt-title{font-size:16px;font-weight:600;margin-bottom:4px}
-.prt-subtitle{font-size:12px;color:#6b6760;margin-bottom:20px}
-.prt-section{margin-bottom:16px}
-.prt-section-hd{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b6760;border-bottom:1px solid #e0ddd6;padding-bottom:4px;margin-bottom:8px}
-.prt-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:4px}
-.prt-table th{text-align:left;font-size:10px;font-weight:600;color:#6b6760;letter-spacing:.04em;text-transform:uppercase;padding:3px 6px 5px;border-bottom:1px solid #e0ddd6}
-.prt-table td{padding:5px 6px;border-bottom:1px solid #ebe8e2;vertical-align:top}
-.prt-table tr:last-child td{border-bottom:none}
-.prt-table .num{text-align:right}
-.prt-price-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
-.prt-price-table th{background:#1a1916;color:#fff;padding:6px 10px;font-size:10px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
-.prt-price-table th:not(:first-child){text-align:right}
-.prt-price-table td{padding:7px 10px;border-bottom:1px solid #e0ddd6}
-.prt-price-table td:not(:first-child){text-align:right}
-.prt-price-table tr:nth-child(even) td{background:#f8f7f4}
-.prt-price-table .unit-v{font-weight:700;font-size:13px}
-.prt-price-table .total-v{font-weight:600}
-.prt-footer{margin-top:20px;padding-top:10px;border-top:1px solid #e0ddd6;font-size:10px;color:#a09c96;line-height:1.6}
-@media screen{
-  #print-area{display:none}
-}
-@media(max-width:500px){.grid2{grid-template-columns:1fr}}
+.warn{background:var(--amber-bg);border:1px solid #f0d080;border-radius:var(--r-sm);padding:8px 12px;font-size:12px;color:var(--amber);margin-top:8px}
+@media(max-width:500px){.grid2,.grid3,.res-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -142,7 +100,7 @@ canvas{display:block;width:100%}
 
 <div class="header">
   <h1>Calculadora de Impressão Offset</h1>
-  <p class="subtitle">Ipsis Gráfica · estimativa baseada em orçamentos reais (2022–2026) · v3</p>
+  <p class="subtitle">Ipsis Gráfica · estimativa baseada em orçamentos reais (2023–2026)</p>
 </div>
 
 <!-- 1. CARACTERÍSTICAS GERAIS -->
@@ -152,28 +110,22 @@ canvas{display:block;width:100%}
 </div>
 <div class="sec-body open" id="sec-geral">
   <div class="field">
-    <div class="field-label">Título do projeto</div>
-    <input type="text" id="titulo" placeholder="Ex: Livro Maria Lira — 2ª edição" value="">
-  </div>
-  <div class="divider"></div>
-  <div class="field">
     <div class="field-label">Certificações</div>
     <div class="toggle-group">
-      <button class="toggle on" id="fsc-btn">FSC</button>
-      <button class="toggle on" id="isbn-btn">ISBN</button>
+      <button class="toggle on" id="fsc-btn" data-val="sim">FSC</button>
+      <button class="toggle on" id="isbn-btn" data-val="sim">ISBN</button>
     </div>
   </div>
   <div class="divider"></div>
-  <div class="field">
-    <div class="field-label">Tiragem <span id="qty-out">2.000 ex</span></div>
-    <input type="range" id="qty" min="100" max="6000" step="100" value="2000">
-    <div style="display:flex;justify-content:space-between;margin-top:3px"><span style="font-size:11px;color:var(--text3)">100</span><span style="font-size:11px;color:var(--text3)">6.000</span></div>
-  </div>
-  <div class="divider"></div>
-  <div class="field">
-    <div class="field-label">Imagens para tratamento <span id="imgs-out">80 imagens</span></div>
-    <input type="range" id="imgs" min="10" max="1000" step="10" value="80">
-    <p class="note">Referência para o orçamento — não calculado no preço estimado.</p>
+  <div class="grid2">
+    <div class="field">
+      <div class="field-label">Tiragem <span id="qty-out">2.000 ex</span></div>
+      <input type="range" id="qty" min="100" max="10000" step="100" value="2000">
+    </div>
+    <div class="field">
+      <div class="field-label">Imagens para tratamento <span id="imgs-out">80 imagens</span></div>
+      <input type="range" id="imgs" min="10" max="1000" step="10" value="80">
+    </div>
   </div>
   <div class="divider"></div>
   <div class="field">
@@ -183,7 +135,6 @@ canvas{display:block;width:100%}
       <button class="pill" data-val="13.5x20.8">13,5 × 20,8 cm</button>
       <button class="pill" data-val="15.5x23">15,5 × 23 cm</button>
       <button class="pill on" data-val="21x27.7">21 × 27,7 cm</button>
-      <button class="pill" data-val="26x27">26 × 27 cm</button>
       <button class="pill" data-val="23x31">23 × 31 cm</button>
     </div>
     <p class="note" id="fmt-note">Inclui formatos até ≈ 210×280 mm (ex: 210×275, 215×280, 226×318)</p>
@@ -222,12 +173,24 @@ canvas{display:block;width:100%}
     </div>
     <div class="divider"></div>
   </div>
+  <div id="rev-brochura-block" style="display:none">
+    <div class="field">
+      <div class="field-label">Revestimento empastado <span style="font-weight:400;font-size:12px">(opcional)</span></div>
+      <div class="pills" id="rev-brochura-pills">
+        <button class="pill on" data-val="nenhum">Sem revestimento</button>
+        <button class="pill" data-val="Saphir">Rev. Saphir</button>
+        <button class="pill" data-val="Coberxil">Coberxil / Corino</button>
+      </div>
+      <p class="note">Brochura empastada sobre Cartão Supremo — custo próximo ao de capa dura.</p>
+    </div>
+    <div class="divider"></div>
+  </div>
   <div id="papel-block" style="display:none">
     <div class="field">
       <div class="field-label">Papel da capa</div>
       <div class="pills" id="papel-pills">
         <button class="pill on" data-val="Cartao Supremo">Cartão Supremo</button>
-        <button class="pill" data-val="Masterblank 270g">Masterblank 270g</button>
+        <button class="pill" data-val="Color Plus">Color Plus</button>
         <button class="pill" data-val="Papel especial">Papel especial</button>
       </div>
     </div>
@@ -256,11 +219,7 @@ canvas{display:block;width:100%}
       <div class="chk-pill" id="pill-orelhas" style="display:none"><input type="checkbox" id="ac-orelhas" value="orelhas"><label for="ac-orelhas">Orelhas</label></div>
       <div class="chk-pill"><input type="checkbox" id="ac-lam-fb" value="lam_fosca_brilho"><label for="ac-lam-fb">Laminação fosca / brilho</label></div>
       <div class="chk-pill"><input type="checkbox" id="ac-lam-ss" value="lam_soft_scuff"><label for="ac-lam-ss">Laminação soft touch / anti-scuff</label></div>
-      <div class="chk-pill"><input type="checkbox" id="ac-lam-extra" value="lam_extra_brilho"><label for="ac-lam-extra">Lam. extra brilho / metálica</label></div>
-      <div class="chk-pill"><input type="checkbox" id="ac-gofragem" value="gofragem"><label for="ac-gofragem">Gofragem</label></div>
       <div class="chk-pill"><input type="checkbox" id="ac-pintura" value="pintura_lateral"><label for="ac-pintura">Pintura lateral</label></div>
-      <div class="chk-pill"><input type="checkbox" id="ac-refile" value="refile_trilateral"><label for="ac-refile">Refile trilateral</label></div>
-      <div class="chk-pill"><input type="checkbox" id="ac-casaca" value="meia_casaca_tecido"><label for="ac-casaca">Meia casaca em tecido</label></div>
       <div class="chk-pill"><input type="checkbox" id="ac-encarte" value="encarte"><label for="ac-encarte">Encarte</label></div>
       <div class="chk-pill"><input type="checkbox" id="ac-cinta" value="cinta"><label for="ac-cinta">Cinta</label></div>
       <div class="chk-pill"><input type="checkbox" id="ac-luva" value="luva"><label for="ac-luva">Luva</label></div>
@@ -269,28 +228,10 @@ canvas{display:block;width:100%}
 </div>
 </div>
 
-<!-- 3. GUARDAS -->
-<div class="sec">
-<div class="sec-hd open" data-sec="guardas">
-  <span class="num">3</span><span class="title">Guardas</span><span class="chevron">⌄</span>
-</div>
-<div class="sec-body open" id="sec-guardas">
-  <div class="field">
-    <div class="field-label">Papel das guardas</div>
-    <div class="pills" id="guardas-pills">
-      <button class="pill" data-val="sem_guarda">Sem guarda</button>
-      <button class="pill on" data-val="colorplus">Color Plus</button>
-      <button class="pill" data-val="offset_1x1">Offset 150/180g · 1×1</button>
-      <button class="pill" data-val="offset_4x4">Offset 150/180g · 4×4</button>
-    </div>
-  </div>
-</div>
-</div>
-
-<!-- 4. MIOLO -->
+<!-- 3. MIOLO -->
 <div class="sec">
 <div class="sec-hd open" data-sec="miolo">
-  <span class="num">4</span><span class="title">Miolo</span><span class="chevron">⌄</span>
+  <span class="num">3</span><span class="title">Miolo</span><span class="chevron">⌄</span>
 </div>
 <div class="sec-body open" id="sec-miolo">
   <div id="miolo-sections"></div>
@@ -299,34 +240,42 @@ canvas{display:block;width:100%}
 </div>
 </div>
 
-<hr>
-
-<!-- TOOLBAR -->
-<div class="toolbar">
-  <button class="btn-pdf" onclick="gerarPDF()">⬇ Gerar PDF</button>
+<!-- 4. GUARDAS -->
+<div class="sec">
+<div class="sec-hd open" data-sec="guardas">
+  <span class="num">4</span><span class="title">Guardas</span><span class="chevron">⌄</span>
 </div>
+<div class="sec-body open" id="sec-guardas">
+  <div class="field">
+    <div class="field-label">Papel das guardas</div>
+    <div class="pills" id="guardas-pills">
+      <button class="pill on" data-val="colorplus">Color Plus</button>
+      <button class="pill" data-val="offset_1x1">Offset 150/180g · 1×1</button>
+      <button class="pill" data-val="offset_4x4">Offset 150/180g · 4×4</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<hr>
 
 <!-- RESULTADOS -->
 <div class="results">
-  <div class="card">
-    <div class="card-title">Preços estimados</div>
-    <table class="price-table">
-      <thead>
-        <tr>
-          <th>Tiragem</th>
-          <th>Preço / un</th>
-          <th>Total estimado</th>
-          <th>Custo fixo</th>
-          <th>Variável / un</th>
-        </tr>
-      </thead>
-      <tbody id="price-rows"></tbody>
-    </table>
-    <div id="conf-badge" style="margin-top:10px"></div>
+  <div class="res-grid">
+    <div class="res-card">
+      <div class="res-label">Preço estimado por unidade</div>
+      <div class="res-val" id="unit-price">—</div>
+      <div id="conf-badge"></div>
+    </div>
+    <div class="res-card">
+      <div class="res-label">Total estimado</div>
+      <div class="res-val" id="total-price">—</div>
+      <div class="res-sub" id="total-sub"></div>
+    </div>
   </div>
 
   <div class="card">
-    <div class="card-title">Composição do orçamento <span id="comp-ref" style="font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text3)"></span></div>
+    <div class="card-title">Composição do orçamento</div>
     <div id="sum-items"></div>
   </div>
 
@@ -337,79 +286,80 @@ canvas{display:block;width:100%}
   </div>
 
   <div class="card">
-    <div class="card-title">Composição do custo <span id="cost-ref" style="font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text3)"></span></div>
+    <div class="card-title">Composição do custo</div>
     <div id="bars"></div>
   </div>
 
   <div class="card">
     <div class="card-title">Referências dos orçamentos reais</div>
     <div id="refs"></div>
-    <p class="note">Preços de tabela — não negociados. % = desvio do modelo em relação ao preço real.</p>
+    <p class="note">Preços de tabela — não negociados. % = desvio do modelo em relação ao preço real nesta configuração.</p>
   </div>
 </div>
 
 </div>
 
-<!-- ÁREA DE IMPRESSÃO -->
-<div id="print-area"></div>
-
 <script>
-// ─── MODELO ───────────────────────────────────────────────────────────────
+// ─── MODELO DE PRECIFICAÇÃO ───────────────────────────────────────────────
 
-const FMT={
+const FMT = {
   '11.4x16.4':{area:18696,capaS:0.52,label:'11,4 × 16,4 cm',note:'Inclui formatos até ≈ 115×165 mm'},
-  '13.5x20.8':{area:28080,capaS:0.63,label:'13,5 × 20,8 cm',note:'Inclui formatos até ≈ 135×210 mm (ex: 140×190, 150×190) — calibrado com 44+ pontos de preço'},
-  '15.5x23'  :{area:35650,capaS:0.75,label:'15,5 × 23 cm',  note:'Inclui formatos até ≈ 155×240 mm (ex: 175×240)'},
-  '21x27.7'  :{area:58170,capaS:0.88,label:'21 × 27,7 cm',  note:'Inclui formatos até ≈ 210×280 mm (ex: 210×260, 210×277, 220×280, 220×290)'},
-  '26x27'    :{area:70200,capaS:0.98,label:'26 × 27 cm',    note:'Inclui formatos quadrados e retangulares 250–270 mm (ex: 250×250, 260×260, 260×270) — calibrado com Boa Forma'},
-  '23x31'    :{area:71300,capaS:1.00,label:'23 × 31 cm',    note:'Inclui formatos até ≈ 230×310 mm (ex: 219×310, 225×300, 235×310)'},
+  '13.5x20.8':{area:28080,capaS:0.63,label:'13,5 × 20,8 cm',note:'Inclui formatos até ≈ 135×210 mm'},
+  '15.5x23'  :{area:35650,capaS:0.75,label:'15,5 × 23 cm',  note:'Inclui formatos até ≈ 155×230 mm'},
+  '21x27.7'  :{area:58170,capaS:0.88,label:'21 × 27,7 cm',  note:'Inclui formatos até ≈ 210×280 mm (ex: 185×270, 210×275, 215×280, 226×318)'},
+  '23x31'    :{area:71300,capaS:1.00,label:'23 × 31 cm',    note:'Inclui formatos até ≈ 230×310 mm'},
 };
-const BASE_AREA=71300;
+const BASE_AREA = 71300;
 
-const PAPER={
-  'Polen Soft 80g':    {f:188,v:0.078},
-  'Polen Bold 90g':    {f:200,v:0.085},
-  'Avena 80g':         {f:190,v:0.079},
-  'Offset 120g':       {f:235,v:0.098},
-  'Couche Fosco 150g': {f:238,v:0.101},
-  'Couche Brilho 150g':{f:252,v:0.112},
-  'Eurobulk 135g':     {f:232,v:0.125},
-  'Munken Pure 120g':  {f:248,v:0.142},
-  'Munken Rough 120g': {f:246,v:0.154},
-  'Dobra Francesa PUR':{f:333,v:0.185},
+const PAPER = {
+  'Polen Soft 80g':     {f:188,v:0.078},
+  'Polen Bold 90g':     {f:200,v:0.085},
+  'Offset 120g':        {f:235,v:0.098},
+  'Couche Fosco 150g':  {f:238,v:0.101},
+  'Couche Brilho 150g': {f:252,v:0.112},
+  'Eurobulk 135g':      {f:232,v:0.125},
+  'Munken Pure 120g':   {f:248,v:0.142},
+  'Munken Rough 120g':  {f:246,v:0.154},
+  'Dobra Francesa PUR': {f:333,v:0.185},
 };
 
-const IMP_MIOLO={
+const IMP_MIOLO = {
   '1x1':{f:0.58,v:0.52},
   '2x2':{f:0.72,v:0.67},
   '4x4':{f:1.00,v:1.00},
   '5x5':{fadd:76,vadd:0.020},
 };
 
-const BINDING={
-  capa_dura:        {f:20000,v:9.0, label:'Capa dura'},
-  capa_dura_lombada:{f:19000,v:8.5, label:'Capa dura lombada aparente'},
-  capa_dura_suica:  {f:22000,v:10.0,label:'Capa dura suíça'},
-  brochura:         {f:11000,v:5.5, label:'Brochura simples'},
-  otabind:          {f:13000,v:6.5, label:'Brochura Otabind'},
-  brochura_lombada: {f:11500,v:6.0, label:'Brochura lombada aparente'},
-  brochura_suica:   {f:14000,v:7.0, label:'Brochura suíça'},
+const BINDING = {
+  capa_dura:         {f:20000,v:9.0, label:'Capa dura'},
+  capa_dura_lombada: {f:19000,v:8.5, label:'Capa dura lombada aparente'},
+  capa_dura_suica:   {f:22000,v:10.0,label:'Capa dura suíça'},
+  brochura:          {f:11000,v:5.5, label:'Brochura simples'},
+  otabind:           {f:13000,v:6.5, label:'Brochura Otabind'},
+  brochura_lombada:  {f:11500,v:6.0, label:'Brochura lombada aparente'},
+  brochura_suica:    {f:14000,v:7.0, label:'Brochura suíça'},
 };
 
-const REVESTIMENTO={
+const REVESTIMENTO = {
   Masterblank:{f:3000,v:1.5},
   Couche:     {f:2000,v:1.0},
   Tecido:     {f:15000,v:3.0},
   Coberxil:   {f:5000,v:2.0},
 };
 
-const PAPEL_CAPA={
-  'Cartao Supremo':  {f:2500,v:1.5},
-  'Masterblank 270g':{f:3500,v:2.0},
-  'Papel especial':  {f:4000,v:2.5},
+const REVESTIMENTO_BROCHURA = {
+  nenhum: {f:0,   v:0  },
+  Saphir: {f:16000,v:5.0},
+  Coberxil:{f:8000,v:3.5},
 };
 
-const IMP_CAPA={
+const PAPEL_CAPA = {
+  'Cartao Supremo':{f:2500,v:1.5},
+  'Color Plus':    {f:3200,v:2.0},
+  'Papel especial':{f:4000,v:2.5},
+};
+
+const IMP_CAPA = {
   '0x0':{f:0,    v:0  },
   '1x0':{f:2500, v:0.5},
   '1x1':{f:4000, v:0.8},
@@ -417,160 +367,135 @@ const IMP_CAPA={
   '4x4':{f:12000,v:2.5},
 };
 
-const ACABAMENTOS={
-  serigrafia_brilho:{label:'Serigrafia brilho / high print',   f:6425,v:2.01},
-  serigrafia_fosca: {label:'Serigrafia fosca',                 f:7000,v:2.20},
-  hot_stamping:     {label:'Hot stamping',                     f:3000,v:1.50},
-  hot_holografico:  {label:'Hot holográfico',                  f:5000,v:2.00},
-  baixo_relevo:     {label:'Baixo-relevo',                     f:3000,v:1.00},
-  berco_adesivo:    {label:'Berço + adesivo',                  f:8000,v:3.00},
-  orelhas:          {label:'Orelhas',                          f:8000,v:2.00},
-  lam_fosca_brilho: {label:'Laminação fosca / brilho',         f:4500,v:1.80},
-  lam_soft_scuff:   {label:'Lam. soft touch / anti-scuff',     f:5500,v:1.80},
-  lam_extra_brilho: {label:'Lam. extra brilho / metálica',     f:4500,v:1.80},
-  gofragem:         {label:'Gofragem',                         f:4000,v:1.20},
-  pintura_lateral:  {label:'Pintura lateral',                  f:3000,v:0.80},
-  refile_trilateral:{label:'Refile trilateral',                f:3500,v:0.60},
-  meia_casaca_tecido:{label:'Meia casaca em tecido',           f:6000,v:1.50},
-  encarte:          {label:'Encarte',                          f:5000,v:0},
-  cinta:            {label:'Cinta',                            f:5000,v:2.00},
-  luva:             {label:'Luva',                             f:8000,v:4.00},
+const ACABAMENTOS = {
+  serigrafia_brilho:{label:'Serigrafia brilho',             f:6425,v:2.01},
+  serigrafia_fosca: {label:'Serigrafia fosca',              f:7000,v:2.20},
+  hot_stamping:     {label:'Hot stamping',                  f:3000,v:1.50},
+  hot_holografico:  {label:'Hot holográfico',               f:5000,v:2.00},
+  baixo_relevo:     {label:'Baixo-relevo',                  f:3000,v:1.00},
+  berco_adesivo:    {label:'Berço + adesivo',               f:8000,v:3.00},
+  orelhas:          {label:'Orelhas',                       f:8000,v:2.00},
+  lam_fosca_brilho: {label:'Laminação fosca/brilho',        f:4500,v:1.80},
+  lam_soft_scuff:   {label:'Laminação soft touch/anti-scuff',f:5500,v:1.80},
+  pintura_lateral:  {label:'Pintura lateral',               f:3000,v:0.80},
+  encarte:          {label:'Encarte',                       f:5000,v:0},
+  cinta:            {label:'Cinta',                         f:5000,v:2.00},
+  luva:             {label:'Luva',                          f:8000,v:4.00},
 };
 
-const GUARDAS={
-  sem_guarda: {f:0,   v:0,   label:'Sem guarda'},
-  colorplus:  {f:2000,v:0.55,label:'Color Plus'},
-  offset_1x1: {f:2500,v:0.60,label:'Offset 1×1'},
-  offset_4x4: {f:4000,v:1.20,label:'Offset 4×4'},
+const GUARDAS = {
+  colorplus: {f:2000,v:0.55,label:'Color Plus'},
+  offset_1x1:{f:2500,v:0.60,label:'Offset 1×1'},
+  offset_4x4:{f:4000,v:1.20,label:'Offset 4×4'},
 };
 
 const REAL_QUOTES=[
-  // ── André Griffo · 21×27,7 · Capa dura · Masterblank ──────────────────
-  {l:'224030 Op3 · 184p · Offset 4×4 · 21×27,7 · Masterblank · 4×0 · ser.brilho',q:1200,r:85.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'224030 Op3 · 184p · Offset 4×4 · 21×27,7 · Masterblank · 4×0 · ser.brilho',q:2000,r:61.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'224030 Op1 · 184p · Offset+Eurobulk · 21×27,7 · Masterblank · ser.brilho', q:2000,r:68.00,fmt:'21x27.7',bind:'capa_dura'},
-  // ── Gretta Sarfaty · 23×31 · Capa dura ────────────────────────────────
-  {l:'234884 Op2 · 288p · Eurobulk 150g · 23×31 · anti-scuff · ser.',q:1200,r:137.00,fmt:'23x31',bind:'capa_dura'},
-  {l:'234884 Op2 · 288p · Eurobulk 150g · 23×31 · anti-scuff · ser.',q:1500,r:119.00,fmt:'23x31',bind:'capa_dura'},
-  {l:'234884 Op2 · 288p · Eurobulk 150g · 23×31 · anti-scuff · ser.',q:2000,r:98.00, fmt:'23x31',bind:'capa_dura'},
-  // ── Pina120 · 23×31 · Capa dura ───────────────────────────────────────
-  {l:'255471 Op1 · 400p · Eurobulk 4×4 · 23×31 · ser.+B.R.',  q:1000,r:201.70,fmt:'23x31',bind:'capa_dura'},
-  {l:'255471 Op1 · 400p · Eurobulk 4×4 · 23×31 · ser.+B.R.',  q:2000,r:132.25,fmt:'23x31',bind:'capa_dura'},
-  {l:'255471 Op1 · 400p · Eurobulk 4×4 · 23×31 · ser.+B.R.',  q:5000,r:91.20, fmt:'23x31',bind:'capa_dura'},
-  {l:'255471 Op1 · 400p · Eurobulk 4×4 · 23×31 · ser.+B.R.',  q:6000,r:87.35, fmt:'23x31',bind:'capa_dura'},
-  {l:'255471 Op2 · 400p · Munken Rough · 23×31 · ser.+B.R.',   q:2000,r:146.10,fmt:'23x31',bind:'capa_dura'},
-  {l:'255471 Op2 · 400p · Munken Rough · 23×31 · ser.+B.R.',   q:5000,r:104.15,fmt:'23x31',bind:'capa_dura'},
-  {l:'257542 Op1 · 400p · Couché Fosco 4×4 · 23×31',           q:2000,r:119.70,fmt:'23x31',bind:'capa_dura'},
-  {l:'257542 Op1 · 400p · Couché Fosco 4×4 · 23×31',           q:5000,r:81.40, fmt:'23x31',bind:'capa_dura'},
-  {l:'257542 Op2 · 400p · Couché Fosco 5×5 · 23×31',           q:2000,r:140.70,fmt:'23x31',bind:'capa_dura'},
-  {l:'257542 Op3 · 400p · Offset 120g 4×4 · 23×31',            q:2000,r:117.95,fmt:'23x31',bind:'capa_dura'},
-  {l:'255477 · 400p · Dobra Francesa PUR · 23×31',              q:2000,r:174.90,fmt:'23x31',bind:'capa_dura'},
-  {l:'255477 · 400p · Dobra Francesa PUR · 23×31',              q:5000,r:123.65,fmt:'23x31',bind:'capa_dura'},
-  // ── Zéh Palito · 21×27,7 · Capa dura · Tecido · ser.fosca + berço ────
-  {l:'249302 Op1.2 · 272p · Eurobulk 4×4 · 21×27,7 · Tecido · ser.fosca+berço', q:1000,r:169.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'249302 Op1.2 · 272p · Eurobulk 4×4 · 21×27,7 · Tecido · ser.fosca+berço', q:1500,r:133.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'249302 Op1.2 · 272p · Eurobulk 4×4 · 21×27,7 · Tecido · ser.fosca+berço', q:2000,r:111.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'249302 Op1.3 · 272p · Eurobulk 4×4 · 21×27,7 · Tecido · ser.fosca+berço', q:1000,r:165.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'249302 Op1.3 · 272p · Eurobulk 4×4 · 21×27,7 · Tecido · ser.fosca+berço', q:1500,r:130.33,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'249302 Op1.3 · 272p · Eurobulk 4×4 · 21×27,7 · Tecido · ser.fosca+berço', q:2000,r:109.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'249302 Op2.1 · 256p · Eurobulk 4×4 · 21×27,7 · Couché · ser.',             q:1000,r:138.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'249302 Op2.1 · 256p · Eurobulk 4×4 · 21×27,7 · Couché · ser.',             q:1500,r:106.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'249302 Op2.1 · 256p · Eurobulk 4×4 · 21×27,7 · Couché · ser.',             q:2000,r:88.00, fmt:'21x27.7',bind:'capa_dura'},
-  {l:'249302 Op2.2 · 272p · Eurobulk 4×4 · 21×27,7 · Couché · ser.',             q:1000,r:144.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'249302 Op2.2 · 272p · Eurobulk 4×4 · 21×27,7 · Couché · ser.',             q:1500,r:111.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'249302 Op2.2 · 272p · Eurobulk 4×4 · 21×27,7 · Couché · ser.',             q:2000,r:92.00, fmt:'21x27.7',bind:'capa_dura'},
-  {l:'246552 Op1 · 304p · Couché+Offset · 21×27,7 · Tecido · ser.+B.R.',         q:1000,r:160.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'246552 Op1 · 304p · Couché+Offset · 21×27,7 · Tecido · ser.+B.R.',         q:1500,r:125.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'246552 Op1 · 304p · Couché+Offset · 21×27,7 · Tecido · ser.+B.R.',         q:2000,r:103.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'246552 Op2 · 304p · Eurobulk 4×4 · 21×27,7 · Tecido · ser.+B.R.',          q:1000,r:180.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'246552 Op2 · 304p · Eurobulk 4×4 · 21×27,7 · Tecido · ser.+B.R.',          q:1500,r:141.20,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'246552 Op2 · 304p · Eurobulk 4×4 · 21×27,7 · Tecido · ser.+B.R.',          q:2000,r:118.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'246552 Op3 · 304p · Couché+Offset · 21×27,7 · Couché · ser.',              q:1000,r:136.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'246552 Op3 · 304p · Couché+Offset · 21×27,7 · Couché · ser.',              q:1500,r:103.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'246552 Op3 · 304p · Couché+Offset · 21×27,7 · Couché · ser.',              q:2000,r:85.00, fmt:'21x27.7',bind:'capa_dura'},
-  {l:'246552 Op4 · 304p · Eurobulk 4×4 · 21×27,7 · Couché · ser.',               q:1000,r:156.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'246552 Op4 · 304p · Eurobulk 4×4 · 21×27,7 · Couché · ser.',               q:1500,r:120.00,fmt:'21x27.7',bind:'capa_dura'},
-  {l:'246552 Op4 · 304p · Eurobulk 4×4 · 21×27,7 · Couché · ser.',               q:2000,r:99.00, fmt:'21x27.7',bind:'capa_dura'},
-  // ── Vivian Caccuri · 21×27,7 · Brochura suíça · orelhas · lam.brilho ─
-  {l:'255158 Op1.2 · 200p · Pólen+Eurobulk · 21×27,7 · Supremo · lam.brilho+orelhas', q:800, r:154.25,fmt:'21x27.7',bind:'brochura_suica'},
-  {l:'255158 Op1.2 · 200p · Pólen+Eurobulk · 21×27,7 · Supremo · lam.brilho+orelhas', q:1000,r:131.75,fmt:'21x27.7',bind:'brochura_suica'},
-  {l:'255158 Op1.2 · 200p · Pólen+Eurobulk · 21×27,7 · Supremo · lam.brilho+orelhas', q:1220,r:114.98,fmt:'21x27.7',bind:'brochura_suica'},
-  {l:'255158 Op1.2 · 200p · Pólen+Eurobulk · 21×27,7 · Supremo · lam.brilho+orelhas', q:1500,r:101.10,fmt:'21x27.7',bind:'brochura_suica'},
-  {l:'255158 Op2 · 208p · Pólen+Eurobulk · 21×27,7 · Supremo · lam.brilho+orelhas',   q:800, r:161.85,fmt:'21x27.7',bind:'brochura_suica'},
-  {l:'255158 Op2 · 208p · Pólen+Eurobulk · 21×27,7 · Supremo · lam.brilho+orelhas',   q:1000,r:138.55,fmt:'21x27.7',bind:'brochura_suica'},
-  {l:'255158 Op2 · 208p · Pólen+Eurobulk · 21×27,7 · Supremo · lam.brilho+orelhas',   q:1220,r:121.05,fmt:'21x27.7',bind:'brochura_suica'},
-  {l:'255158 Op2 · 208p · Pólen+Eurobulk · 21×27,7 · Supremo · lam.brilho+orelhas',   q:1500,r:106.40,fmt:'21x27.7',bind:'brochura_suica'},
-  {l:'255158 Op1.3 · 200p · Pólen+Eurobulk · 21×27,7 · Supremo · lam.fosca+orelhas',  q:800, r:157.70,fmt:'21x27.7',bind:'brochura_suica'},
-  {l:'255158 Op1.3 · 200p · Pólen+Eurobulk · 21×27,7 · Supremo · lam.fosca+orelhas',  q:1000,r:134.55,fmt:'21x27.7',bind:'brochura_suica'},
-  {l:'255158 Op1.3 · 200p · Pólen+Eurobulk · 21×27,7 · Supremo · lam.fosca+orelhas',  q:1500,r:102.95,fmt:'21x27.7',bind:'brochura_suica'},
-  {l:'255158P Op2.1 · 216p · Pólen+Eurobulk · 21×27,7 · Supremo · anti-scuff+orelhas', q:1500,r:91.32, fmt:'21x27.7',bind:'brochura_suica'},
-  // ── Mariana Tassinari · 13,5×20,8 · Otabind · orelhas ────────────────
-  {l:'261054 Op1 · 184p · Munken Pure 1×1 · 13,5×20,8 · Masterblank · B.R.+pintura', q:500, r:102.65,fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op1 · 184p · Munken Pure 1×1 · 13,5×20,8 · Masterblank · B.R.+pintura', q:800, r:70.63, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op1 · 184p · Munken Pure 1×1 · 13,5×20,8 · Masterblank · B.R.+pintura', q:1000,r:60.37, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op1 · 184p · Munken Pure 1×1 · 13,5×20,8 · Masterblank · B.R.+pintura', q:1200,r:54.05, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op1 · 184p · Munken Pure 1×1 · 13,5×20,8 · Masterblank · B.R.+pintura', q:1500,r:47.10, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op1.1 · 184p · Munken Pure 1×1 · 13,5×20,8 · Masterblank · B.R. s/pint',q:500, r:98.95, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op1.1 · 184p · Munken Pure 1×1 · 13,5×20,8 · Masterblank · B.R. s/pint',q:800, r:68.10, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op1.1 · 184p · Munken Pure 1×1 · 13,5×20,8 · Masterblank · B.R. s/pint',q:1000,r:58.20, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op1.1 · 184p · Munken Pure 1×1 · 13,5×20,8 · Masterblank · B.R. s/pint',q:1200,r:52.10, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op1.1 · 184p · Munken Pure 1×1 · 13,5×20,8 · Masterblank · B.R. s/pint',q:1500,r:45.40, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op2 · 184p · Duo Design 4×1 · 13,5×20,8 · soft touch+ser.',              q:500, r:106.37,fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op2 · 184p · Duo Design 4×1 · 13,5×20,8 · soft touch+ser.',              q:800, r:73.30, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op2 · 184p · Duo Design 4×1 · 13,5×20,8 · soft touch+ser.',              q:1000,r:62.23, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op2 · 184p · Duo Design 4×1 · 13,5×20,8 · soft touch+ser.',              q:1200,r:55.65, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op2 · 184p · Duo Design 4×1 · 13,5×20,8 · soft touch+ser.',              q:1500,r:48.70, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op2.1 · 184p · Duo Design 4×1 · 13,5×20,8 · soft touch+ser. s/pint',    q:500, r:102.55,fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op2.1 · 184p · Duo Design 4×1 · 13,5×20,8 · soft touch+ser. s/pint',    q:1000,r:60.00, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op2.1 · 184p · Duo Design 4×1 · 13,5×20,8 · soft touch+ser. s/pint',    q:1500,r:46.95, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op3.1 · 184p · Masterblank 2 B.R.+2lâm. · 13,5×20,8',                   q:500, r:119.90,fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op3.1 · 184p · Masterblank 2 B.R.+2lâm. · 13,5×20,8',                   q:1000,r:75.55, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'261054 Op3.1 · 184p · Masterblank 2 B.R.+2lâm. · 13,5×20,8',                   q:1500,r:61.30, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'3049 Op1 · 176p · Munken Pure 1×1 · 13,5×20,8 · Color Plus · anti-scuff+orelhas',q:500, r:117.74,fmt:'13.5x20.8',bind:'otabind'},
-  {l:'3049 Op1 · 176p · Munken Pure 1×1 · 13,5×20,8 · Color Plus · anti-scuff+orelhas',q:800, r:87.30, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'3049 Op1 · 176p · Munken Pure 1×1 · 13,5×20,8 · Color Plus · anti-scuff+orelhas',q:1000,r:77.50, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'3049 Op1 · 176p · Munken Pure 1×1 · 13,5×20,8 · Color Plus · anti-scuff+orelhas',q:1200,r:70.60, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'3049 Op2 · 176p · Pólen Bold 1×1 · 13,5×20,8 · Cartão Supremo · B.R.+orelhas', q:500, r:106.08,fmt:'13.5x20.8',bind:'otabind'},
-  {l:'3049 Op2 · 176p · Pólen Bold 1×1 · 13,5×20,8 · Cartão Supremo · B.R.+orelhas', q:800, r:74.20, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'3049 Op2 · 176p · Pólen Bold 1×1 · 13,5×20,8 · Cartão Supremo · B.R.+orelhas', q:1000,r:63.45, fmt:'13.5x20.8',bind:'otabind'},
-  {l:'3049 Op2 · 176p · Pólen Bold 1×1 · 13,5×20,8 · Cartão Supremo · B.R.+orelhas', q:1200,r:56.25, fmt:'13.5x20.8',bind:'otabind'},
-  // ── Eco Arte · 23×31 · Capa dura · ser.+refile trilateral ─────────────
-  {l:'211212 Op1 · 232p · Munken Rough 4×4 · 23×31 · Masterblank · ser.+refile tril.',q:5000,r:65.40,fmt:'23x31',bind:'capa_dura'},
-  {l:'211212 Op2 · 232p · Munken Rough 4×4 · 23×31 · Masterblank · ser.+refile tril.',q:5000,r:66.20,fmt:'23x31',bind:'capa_dura'},
-  {l:'211212 Op3 · 232p · Munken Rough 4×4 · 23×31 · Masterblank · guardas impr.',   q:5000,r:62.50,fmt:'23x31',bind:'capa_dura'},
-  {l:'214275 Op1 · 232p · Munken Rough 4×4 · 23×31 · Masterblank · ser.+refile',     q:5000,r:60.00,fmt:'23x31',bind:'capa_dura'},
-  {l:'210610 Op2 · 232p · Munken Rough 4×4 · 23×31 · ser.',                          q:5000,r:55.60,fmt:'23x31',bind:'capa_dura'},
-  {l:'210610 Op3 · 232p · Munken Rough 4×4 · 23×31 · ser.+guardas',                  q:5000,r:61.60,fmt:'23x31',bind:'capa_dura'},
-  // ── Bará · 23×31 · Capa dura suíça · Coberxil · ser.+B.R.+pintura ────
-  {l:'220030 Op1 · 232p · Munken Rough 4×4 · 23×31 · Coberxil · ser.+B.R.+pint.',   q:2000,r:127.40,fmt:'23x31',bind:'capa_dura_suica'},
-  // ── Casa Zalszupin · 23×31 · Brochura · Masterblank · anti-scuff ──────
-  {l:'213566 Op4 · 168p · Munken+Pólen · 23×31 · Masterblank · anti-scuff',          q:2000,r:52.81, fmt:'23x31',bind:'brochura'},
-  // ── Boa Forma · 26×27 · Brochura costurada · Supremo · lam.fosca+ser.high print ─
-  {l:'193814 Op2 · 200p · Munken Rough 4×4 · 260×260 · Supremo · lam.fosca+ser.',    q:2500,r:49.25,fmt:'26x27',bind:'brochura'},
-  {l:'193814 Op2.1 · 200p · Munken Rough 4×4 · 250×250 · Supremo · lam.fosca+ser.', q:2500,r:45.51,fmt:'26x27',bind:'brochura'},
-  {l:'193814 Op3 · 200p · Munken+Pólen · 260×260 · Supremo · lam.fosca+ser.',        q:2500,r:44.63,fmt:'26x27',bind:'brochura'},
-  {l:'193814 Op3.1 · 200p · Munken+Pólen · 250×250 · Supremo · lam.fosca+ser.',      q:2500,r:41.33,fmt:'26x27',bind:'brochura'},
-  {l:'198288 Op1 · 192p · Munken Rough 4×4 · 250×250 · Supremo · lam.fosca+ser.',    q:2000,r:49.39,fmt:'26x27',bind:'brochura'},
-  {l:'198288 Op1 · 192p · Munken Rough 4×4 · 250×250 · Supremo · lam.fosca+ser.',    q:2100,r:47.61,fmt:'26x27',bind:'brochura'},
-  {l:'198288 Op1 · 192p · Munken Rough 4×4 · 250×250 · Supremo · lam.fosca+ser.',    q:2300,r:45.30,fmt:'26x27',bind:'brochura'},
-  {l:'198288P Op1 · 224p · Munken Rough 4×4 · 250×250 · Supremo · lam.fosca+ser.',   q:2100,r:54.53,fmt:'26x27',bind:'brochura'},
-  {l:'200829 Op3 · 216p · Munken Rough 4×4 · 250×250 · Supremo · lam.fosca+ser.',    q:2100,r:52.65,fmt:'26x27',bind:'brochura'},
-  // ── Marina Saleme · 26×27 · Brochura · Masterblank 270g · sem guarda ──
-  {l:'263439 Op1 · 256p · Eurobulk 4×4 · 26×27 · Masterblank 270g · s/acabamentos', q:1300,r:120.00,fmt:'26x27',bind:'brochura'},
+  {l:'224030 Op3 · 184p · Offset 4×4 · 21×27,7 · Masterblank · 4×0',q:1200,r:85.00,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'224030 Op3 · 184p · Offset 4×4 · 21×27,7 · Masterblank · 4×0',q:2000,r:61.00,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'224030 Op1 · 184p · Offset+Eurobulk · 21×27,7 · Masterblank',  q:2000,r:68.00,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'234884 Op2 · 288p · Eurobulk 150g · 23×31 · anti-scuff · ser.50%',q:1200,r:137.00,fmt:'23x31',bind:'capa_dura'},
+  {l:'234884 Op2 · 288p · Eurobulk 150g · 23×31 · anti-scuff · ser.50%',q:1500,r:119.00,fmt:'23x31',bind:'capa_dura'},
+  {l:'234884 Op2 · 288p · Eurobulk 150g · 23×31 · anti-scuff · ser.50%',q:2000,r:98.00,fmt:'23x31',bind:'capa_dura'},
+  {l:'255471 Op1 · 400p · Eurobulk 4×4 · 23×31 · serigrafia+B.R.',q:1000,r:201.70,fmt:'23x31',bind:'capa_dura'},
+  {l:'255471 Op1 · 400p · Eurobulk 4×4 · 23×31 · serigrafia+B.R.',q:2000,r:132.25,fmt:'23x31',bind:'capa_dura'},
+  {l:'255471 Op1 · 400p · Eurobulk 4×4 · 23×31 · serigrafia+B.R.',q:5000,r:91.20, fmt:'23x31',bind:'capa_dura'},
+  {l:'255471 Op1 · 400p · Eurobulk 4×4 · 23×31 · serigrafia+B.R.',q:10000,r:78.30,fmt:'23x31',bind:'capa_dura'},
+  {l:'255471 Op2 · 400p · Munken Rough · 23×31 · serigrafia+B.R.',  q:2000,r:146.10,fmt:'23x31',bind:'capa_dura'},
+  {l:'255471 Op2 · 400p · Munken Rough · 23×31 · serigrafia+B.R.',  q:5000,r:104.15,fmt:'23x31',bind:'capa_dura'},
+  {l:'257542 Op1 · 400p · Couché Fosco 4×4 · 23×31 · sem acabamentos',q:2000,r:119.70,fmt:'23x31',bind:'capa_dura'},
+  {l:'257542 Op1 · 400p · Couché Fosco 4×4 · 23×31 · sem acabamentos',q:5000,r:81.40, fmt:'23x31',bind:'capa_dura'},
+  {l:'257542 Op2 · 400p · Couché Fosco 5×5 · 23×31',  q:2000,r:140.70,fmt:'23x31',bind:'capa_dura'},
+  {l:'257542 Op3 · 400p · Offset 120g 4×4 · 23×31',   q:2000,r:117.95,fmt:'23x31',bind:'capa_dura'},
+  {l:'255477 · 400p impressas · Dobra Francesa PUR · 23×31', q:2000,r:174.90,fmt:'23x31',bind:'capa_dura'},
+  {l:'255477 · 400p impressas · Dobra Francesa PUR · 23×31', q:5000,r:123.65,fmt:'23x31',bind:'capa_dura'},
+  // 264448 — Maria Lira · Capa dura · Rev. Saphir · ser.+B.R. · 250 imgs
+  {l:'264448 Op1 · 304p Munken Rough · 18×24 · Saphir · ser.+B.R.',q:800, r:212.70,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'264448 Op1 · 304p Munken Rough · 18×24 · Saphir · ser.+B.R.',q:1000,r:184.15,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'264448 Op1 · 304p Munken Rough · 18×24 · Saphir · ser.+B.R.',q:1200,r:165.80,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'264448 Op1 · 304p Munken Rough · 18×24 · Saphir · ser.+B.R.',q:1500,r:146.55,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'264448 Op1 · 304p Munken Rough · 18×24 · Saphir · ser.+B.R.',q:2000,r:123.55,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'264448 Op1 · 304p Munken Rough · 18×24 · Saphir · ser.+B.R.',q:2500,r:109.85,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'264448 Op1 · 304p Munken Rough · 18×24 · Saphir · ser.+B.R.',q:3000,r:102.40,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'264448 Op2 · 224p Munken+80p Offset · 18×24 · Saphir · ser.+B.R.',q:800, r:208.60,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'264448 Op2 · 224p Munken+80p Offset · 18×24 · Saphir · ser.+B.R.',q:1000,r:180.60,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'264448 Op2 · 224p Munken+80p Offset · 18×24 · Saphir · ser.+B.R.',q:1200,r:162.00,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'264448 Op2 · 224p Munken+80p Offset · 18×24 · Saphir · ser.+B.R.',q:1500,r:143.00,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'264448 Op2 · 224p Munken+80p Offset · 18×24 · Saphir · ser.+B.R.',q:2000,r:120.20,fmt:'21x27.7',bind:'capa_dura'},
+  {l:'264448 Op3 · 304p Munken Rough · 15,5×23 · Saphir · ser.+B.R.',q:800, r:198.25,fmt:'15.5x23',bind:'capa_dura'},
+  {l:'264448 Op3 · 304p Munken Rough · 15,5×23 · Saphir · ser.+B.R.',q:1000,r:170.65,fmt:'15.5x23',bind:'capa_dura'},
+  {l:'264448 Op3 · 304p Munken Rough · 15,5×23 · Saphir · ser.+B.R.',q:1200,r:152.50,fmt:'15.5x23',bind:'capa_dura'},
+  {l:'264448 Op3 · 304p Munken Rough · 15,5×23 · Saphir · ser.+B.R.',q:1500,r:133.90,fmt:'15.5x23',bind:'capa_dura'},
+  {l:'264448 Op3 · 304p Munken Rough · 15,5×23 · Saphir · ser.+B.R.',q:2000,r:112.15,fmt:'15.5x23',bind:'capa_dura'},
+  {l:'264448 Op3 · 304p Munken Rough · 15,5×23 · Saphir · ser.+B.R.',q:2500,r:98.90, fmt:'15.5x23',bind:'capa_dura'},
+  {l:'264448 Op3 · 304p Munken Rough · 15,5×23 · Saphir · ser.+B.R.',q:3000,r:91.65, fmt:'15.5x23',bind:'capa_dura'},
+  // 264918 — Projeto 2026 JA · Capa dura · 13,5×20,8 · hot+B.R.+adesivo · 24 imgs
+  {l:'264918 Op1 · 32p Garda Kiara · 13,5×20,8 · Saphir · hot+B.R.+adesivo',q:100,r:192.25,fmt:'13.5x20.8',bind:'capa_dura'},
+  {l:'264918 Op1 · 32p Garda Kiara · 13,5×20,8 · Saphir · hot+B.R.+adesivo',q:200,r:121.00,fmt:'13.5x20.8',bind:'capa_dura'},
+  {l:'264918 Op1 · 32p Garda Kiara · 13,5×20,8 · Saphir · hot+B.R.+adesivo',q:300,r:97.50, fmt:'13.5x20.8',bind:'capa_dura'},
+  {l:'264918 Op1 · 32p Garda Kiara · 13,5×20,8 · Saphir · hot+B.R.+adesivo',q:500,r:78.15, fmt:'13.5x20.8',bind:'capa_dura'},
+  {l:'264918 Op1.1 · 48p Garda Kiara · 13,5×20,8 · Saphir · hot+B.R.+adesivo',q:100,r:203.20,fmt:'13.5x20.8',bind:'capa_dura'},
+  {l:'264918 Op1.1 · 48p Garda Kiara · 13,5×20,8 · Saphir · hot+B.R.+adesivo',q:200,r:131.25,fmt:'13.5x20.8',bind:'capa_dura'},
+  {l:'264918 Op1.1 · 48p Garda Kiara · 13,5×20,8 · Saphir · hot+B.R.+adesivo',q:300,r:107.55,fmt:'13.5x20.8',bind:'capa_dura'},
+  {l:'264918 Op1.1 · 48p Garda Kiara · 13,5×20,8 · Saphir · hot+B.R.+adesivo',q:500,r:87.95, fmt:'13.5x20.8',bind:'capa_dura'},
+  {l:'264918 Op2 · 32p Munken Rough · 13,5×20,8 · Saphir · hot+B.R.+adesivo',q:100,r:191.60,fmt:'13.5x20.8',bind:'capa_dura'},
+  {l:'264918 Op2 · 32p Munken Rough · 13,5×20,8 · Saphir · hot+B.R.+adesivo',q:200,r:120.40,fmt:'13.5x20.8',bind:'capa_dura'},
+  {l:'264918 Op2 · 32p Munken Rough · 13,5×20,8 · Saphir · hot+B.R.+adesivo',q:300,r:96.90, fmt:'13.5x20.8',bind:'capa_dura'},
+  {l:'264918 Op2 · 32p Munken Rough · 13,5×20,8 · Saphir · hot+B.R.+adesivo',q:500,r:77.55, fmt:'13.5x20.8',bind:'capa_dura'},
+  {l:'264918 Op3 · 32p Munken Rough · 11,4×16,4 · Masterblank · lam.fosca',q:100,r:99.19,fmt:'11.4x16.4',bind:'capa_dura'},
+  {l:'264918 Op3 · 32p Munken Rough · 11,4×16,4 · Masterblank · lam.fosca',q:200,r:60.82,fmt:'11.4x16.4',bind:'capa_dura'},
+  {l:'264918 Op3 · 32p Munken Rough · 11,4×16,4 · Masterblank · lam.fosca',q:300,r:47.74,fmt:'11.4x16.4',bind:'capa_dura'},
+  // 265368 — Projeto 2026 JA · 32p lombo solto · 11,4×16,4 · Supremo 4×4 · lam.fosca+gofragem
+  {l:'265368 Op1 · 32p Munken Rough · 11,4×16,4 · Supremo · lam.fosca+gofragem',q:100,r:97.36,fmt:'11.4x16.4',bind:'brochura'},
+  {l:'265368 Op1 · 32p Munken Rough · 11,4×16,4 · Supremo · lam.fosca+gofragem',q:200,r:56.04,fmt:'11.4x16.4',bind:'brochura'},
+  {l:'265368 Op1 · 32p Munken Rough · 11,4×16,4 · Supremo · lam.fosca+gofragem',q:300,r:42.08,fmt:'11.4x16.4',bind:'brochura'},
+  {l:'265368 Op2 · 32p Eurobulk 150g · 11,4×16,4 · Supremo · lam.fosca+gofragem',q:100,r:96.32,fmt:'11.4x16.4',bind:'brochura'},
+  {l:'265368 Op2 · 32p Eurobulk 150g · 11,4×16,4 · Supremo · lam.fosca+gofragem',q:200,r:55.03,fmt:'11.4x16.4',bind:'brochura'},
+  {l:'265368 Op2 · 32p Eurobulk 150g · 11,4×16,4 · Supremo · lam.fosca+gofragem',q:300,r:41.11,fmt:'11.4x16.4',bind:'brochura'},
+  // 265347 — Actarte 2026MY · 448p Munken Rough · 18,5×27 (→21×27,7) · brochura lombo solto · 400 imgs
+  {l:'265347 Op1 · 448p Munken Rough · 18,5×27 · Saphir empastado · serigrafia',q:1000,r:276.09,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op1 · 448p Munken Rough · 18,5×27 · Saphir empastado · serigrafia',q:1200,r:249.33,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op1 · 448p Munken Rough · 18,5×27 · Saphir empastado · serigrafia',q:1500,r:222.34,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op1 · 448p Munken Rough · 18,5×27 · Saphir empastado · serigrafia',q:2000,r:185.98,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op1 · 448p Munken Rough · 18,5×27 · Saphir empastado · serigrafia',q:2500,r:169.01,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op1 · 448p Munken Rough · 18,5×27 · Saphir empastado · serigrafia',q:3000,r:158.38,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op2 · 448p Munken Rough · 18,5×27 · Coberxil empastado · serigrafia',q:1000,r:237.45,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op2 · 448p Munken Rough · 18,5×27 · Coberxil empastado · serigrafia',q:1200,r:213.76,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op2 · 448p Munken Rough · 18,5×27 · Coberxil empastado · serigrafia',q:1500,r:189.81,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op2 · 448p Munken Rough · 18,5×27 · Coberxil empastado · serigrafia',q:2000,r:159.19,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op2 · 448p Munken Rough · 18,5×27 · Coberxil empastado · serigrafia',q:2500,r:144.23,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op2 · 448p Munken Rough · 18,5×27 · Coberxil empastado · serigrafia',q:3000,r:134.80,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op3 · 448p Munken Rough · 18,5×27 · Color Plus · ser.high print',q:1000,r:226.96,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op3 · 448p Munken Rough · 18,5×27 · Color Plus · ser.high print',q:1200,r:203.54,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op3 · 448p Munken Rough · 18,5×27 · Color Plus · ser.high print',q:1500,r:179.63,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op3 · 448p Munken Rough · 18,5×27 · Color Plus · ser.high print',q:2000,r:151.57,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op3 · 448p Munken Rough · 18,5×27 · Color Plus · ser.high print',q:2500,r:137.24,fmt:'21x27.7',bind:'brochura'},
+  {l:'265347 Op3 · 448p Munken Rough · 18,5×27 · Color Plus · ser.high print',q:3000,r:128.10,fmt:'21x27.7',bind:'brochura'},
+  // 3512/2216 — 2026 RVC · Capa dura · 15,5×23 · 400p Offset+Couché · refile trilateral + pintura lat.
+  {l:'3512 Op1 · 400p Offset+CouchéBrilho · 15,5×23 · ser.+verniz óleo+pintura',q:1000,r:142.10,fmt:'15.5x23',bind:'capa_dura'},
+  {l:'3512 Op1 · 400p Offset+CouchéBrilho · 15,5×23 · ser.+verniz óleo+pintura',q:1200,r:125.50,fmt:'15.5x23',bind:'capa_dura'},
+  {l:'3512 Op1 · 400p Offset+CouchéBrilho · 15,5×23 · ser.+verniz óleo+pintura',q:1500,r:108.00,fmt:'15.5x23',bind:'capa_dura'},
+  {l:'3512 Op1 · 400p Offset+CouchéBrilho · 15,5×23 · ser.+verniz óleo+pintura',q:2000,r:90.35, fmt:'15.5x23',bind:'capa_dura'},
+  {l:'3512 Op1 · 400p Offset+CouchéBrilho · 15,5×23 · ser.+verniz óleo+pintura',q:2500,r:80.30, fmt:'15.5x23',bind:'capa_dura'},
+  {l:'3512 Op1 · 400p Offset+CouchéBrilho · 15,5×23 · ser.+verniz óleo+pintura',q:3000,r:73.25, fmt:'15.5x23',bind:'capa_dura'},
+  {l:'3512 Op2 · 400p Offset+CouchéBrilho · 15,5×23 · ser.+pintura lateral',q:1000,r:124.30,fmt:'15.5x23',bind:'capa_dura'},
+  {l:'3512 Op2 · 400p Offset+CouchéBrilho · 15,5×23 · ser.+pintura lateral',q:1500,r:95.20, fmt:'15.5x23',bind:'capa_dura'},
+  {l:'3512 Op2 · 400p Offset+CouchéBrilho · 15,5×23 · ser.+pintura lateral',q:2000,r:80.05, fmt:'15.5x23',bind:'capa_dura'},
+  {l:'3512 Op2 · 400p Offset+CouchéBrilho · 15,5×23 · ser.+pintura lateral',q:3000,r:65.45, fmt:'15.5x23',bind:'capa_dura'},
 ];
 
-function calcPrice(s,qty){
+function calcPrice(s){
   const fmt=FMT[s.fmt];
   const aF=fmt.area/BASE_AREA;
   const cS=fmt.capaS;
   let fixed=0,varC=0;
+
   const parts=[];
 
   // MIOLO
   let mioloF=0,mioloV=0;
   for(const sec of s.miolo){
     const rate=PAPER[sec.paper];
-    if(!rate||!sec.pages||sec.pages<4)continue;
+    if(!rate||!sec.pages||sec.pages<8)continue;
     const imp=IMP_MIOLO[sec.imp]||IMP_MIOLO['4x4'];
     let pgF,pgV;
     if(sec.imp==='5x5'){pgF=(rate.f+imp.fadd)*aF;pgV=(rate.v+imp.vadd)*aF;}
@@ -585,43 +510,61 @@ function calcPrice(s,qty){
   const bind=BINDING[s.binding]||BINDING.capa_dura;
   const bindF=bind.f*cS,bindV=bind.v*cS;
   fixed+=bindF;varC+=bindV;
+
   const isCDura=['capa_dura','capa_dura_lombada','capa_dura_suica'].includes(s.binding);
-  const revData=isCDura?(REVESTIMENTO[s.rev]||REVESTIMENTO.Masterblank):(PAPEL_CAPA[s.papel]||PAPEL_CAPA['Cartao Supremo']);
-  fixed+=revData.f*cS;varC+=revData.v*cS;
+  const isBrochura=!isCDura;
+  let revData;
+  if(isCDura){
+    revData=REVESTIMENTO[s.rev]||REVESTIMENTO.Masterblank;
+  } else if(isBrochura && s.rev_brochura && s.rev_brochura!=='nenhum'){
+    revData=REVESTIMENTO_BROCHURA[s.rev_brochura]||REVESTIMENTO_BROCHURA.nenhum;
+  } else {
+    revData=PAPEL_CAPA[s.papel]||PAPEL_CAPA['Cartao Supremo'];
+  }
+  const revF=revData.f*cS,revV=revData.v*cS;
+  fixed+=revF;varC+=revV;
+
   const impC=IMP_CAPA[s.imp_capa]||IMP_CAPA['4x0'];
-  fixed+=impC.f*cS;varC+=impC.v*cS;
-  parts.push({k:'Encadernação e capa',f:bindF+revData.f*cS+impC.f*cS,v:bindV+revData.v*cS+impC.v*cS});
+  const impCF=impC.f*cS,impCV=impC.v*cS;
+  fixed+=impCF;varC+=impCV;
+
+  const capaTotal=bindF+revF+impCF;
+  const capaTotalV=bindV+revV+impCV;
+  parts.push({k:'Encadernação e capa',f:capaTotal,v:capaTotalV});
 
   // ACABAMENTOS
   let acF=0,acV=0;
-  for(const key of s.acabamentos){const ac=ACABAMENTOS[key];if(ac){acF+=ac.f;acV+=ac.v;}}
+  for(const key of s.acabamentos){
+    const ac=ACABAMENTOS[key];
+    if(ac){acF+=ac.f;acV+=ac.v;}
+  }
   fixed+=acF;varC+=acV;
   if(acF>0)parts.push({k:'Acabamentos especiais',f:acF,v:acV});
 
   // GUARDAS
-  const gd=GUARDAS[s.guardas]??GUARDAS.colorplus;
+  const gd=GUARDAS[s.guardas]||GUARDAS.colorplus;
   fixed+=gd.f;varC+=gd.v;
-  if(gd.f>0||gd.v>0)parts.push({k:'Guardas',f:gd.f,v:gd.v});
+  parts.push({k:'Guardas',f:gd.f,v:gd.v});
 
-  // PRÉ-PRESS (fixo — imagens não entram no cálculo)
-  fixed+=8000;
-  parts.push({k:`Pré-press (${s.imgs} imagens — ref.)`,f:8000,v:0});
+  // PRÉ-PRESS
+  const ppImgs=s.imgs*30;
+  const ppBase=8000;
+  const ppTotal=ppBase+ppImgs;
+  fixed+=ppTotal;
+  parts.push({k:`Pré-press (${s.imgs} imagens)`,f:ppTotal,v:0});
 
-  const q=qty||s.qty||2000;
-  return{unit:Math.max(fixed/q+varC,0),fixed:Math.max(fixed,0),varC:Math.max(varC,0),parts};
+  return{unit:Math.max(fixed/s.qty+varC,0),fixed:Math.max(fixed,0),varC:Math.max(varC,0),parts};
 }
 
-// ─── ESTADO ───────────────────────────────────────────────────────────────
+// ─── ESTADO ──────────────────────────────────────────────────────────────
 
 let mioloCounter=0;
 const state={
   qty:2000,imgs:80,fmt:'21x27.7',
-  binding:'capa_dura',rev:'Masterblank',papel:'Cartao Supremo',
+  binding:'capa_dura',rev:'Masterblank',rev_brochura:'nenhum',papel:'Cartao Supremo',
   imp_capa:'4x0',acabamentos:[],guardas:'colorplus',
   miolo:[],
 };
-
-// ─── MIOLO ────────────────────────────────────────────────────────────────
 
 function addMioloSection(paper='Offset 120g',pages=184,imp='4x4'){
   const id='m'+(++mioloCounter);
@@ -641,101 +584,72 @@ function renderMiolo(){
   state.miolo.forEach((sec,idx)=>{
     const div=document.createElement('div');
     div.className='miolo-sec';
-
-    // Header
-    const hd=document.createElement('div');
-    hd.className='miolo-sec-hd';
-    const lbl=document.createElement('span');
-    lbl.className='lbl';
-    lbl.innerHTML=`Seção ${idx+1}<span>${sec.paper} · ${sec.pages} pgs · ${sec.imp}</span>`;
-    hd.appendChild(lbl);
-    if(state.miolo.length>1){
-      const del=document.createElement('button');
-      del.className='btn-del';del.title='Remover';del.textContent='×';
-      del.addEventListener('click',()=>{removeMioloSection(sec.id);});
-      hd.appendChild(del);
-    }
-    div.appendChild(hd);
-
-    // Papel
-    const fPapel=document.createElement('div');fPapel.className='field';
-    const lPapel=document.createElement('div');lPapel.className='field-label';lPapel.textContent='Papel';
-    const pillsPapel=document.createElement('div');pillsPapel.className='pills';pillsPapel.style.flexWrap='wrap';
-    Object.keys(PAPER).forEach(p=>{
-      const btn=document.createElement('button');
-      btn.className='pill'+(sec.paper===p?' on':'');
-      btn.textContent=p;
-      btn.addEventListener('click',()=>{
-        const s=state.miolo.find(x=>x.id===sec.id);
-        if(!s)return;
-        s.paper=p;
-        renderMiolo();update();
-      });
-      pillsPapel.appendChild(btn);
-    });
-    fPapel.appendChild(lPapel);fPapel.appendChild(pillsPapel);
-    div.appendChild(fPapel);
-
-    // Páginas
-    const fPgs=document.createElement('div');fPgs.className='field';fPgs.style.marginTop='10px';
-    const lPgs=document.createElement('div');lPgs.className='field-label';
-    const lPgsText=document.createTextNode('Páginas ');
-    const lPgsSpan=document.createElement('span');lPgsSpan.textContent=sec.pages+' pgs';
-    lPgs.appendChild(lPgsText);lPgs.appendChild(lPgsSpan);
-    const slider=document.createElement('input');
-    slider.type='range';slider.min=4;slider.max=600;slider.step=4;slider.value=sec.pages;
-    slider.addEventListener('input',()=>{
-      const s=state.miolo.find(x=>x.id===sec.id);
-      if(!s)return;
-      s.pages=+slider.value;
-      lPgsSpan.textContent=slider.value+' pgs';
-      updateMioloTotal();update();
-    });
-    fPgs.appendChild(lPgs);fPgs.appendChild(slider);
-    div.appendChild(fPgs);
-
-    // Impressão
-    const fImp=document.createElement('div');fImp.className='field';fImp.style.marginTop='10px';
-    const lImp=document.createElement('div');lImp.className='field-label';lImp.textContent='Impressão';
-    const pillsImp=document.createElement('div');pillsImp.className='pills';
-    [['1x1','1×1'],['2x2','2×2'],['4x4','4×4'],['5x5','5×5 (com verniz de máquina)']].forEach(([val,label])=>{
-      const btn=document.createElement('button');
-      btn.className='pill'+(sec.imp===val?' on':'');
-      btn.textContent=label;
-      btn.addEventListener('click',()=>{
-        const s=state.miolo.find(x=>x.id===sec.id);
-        if(!s)return;
-        s.imp=val;
-        renderMiolo();update();
-      });
-      pillsImp.appendChild(btn);
-    });
-    fImp.appendChild(lImp);fImp.appendChild(pillsImp);
-    div.appendChild(fImp);
-
+    div.innerHTML=`
+    <div class="miolo-sec-hd">
+      <span class="lbl">Seção ${idx+1}<span>${sec.paper} · ${sec.pages} pgs · ${sec.imp}</span></span>
+      ${state.miolo.length>1?`<button class="btn-del" onclick="removeMioloSection('${sec.id}')" title="Remover">×</button>`:''}
+    </div>
+    <div class="field">
+      <div class="field-label">Papel</div>
+      <div class="pills" style="flex-wrap:wrap">
+        ${Object.keys(PAPER).map(p=>`<button class="pill${sec.paper===p?' on':''}" onclick="setMioloPaper('${sec.id}','${p}')">${p}</button>`).join('')}
+      </div>
+    </div>
+    <div class="field" style="margin-top:10px">
+      <div class="field-label">Páginas <span id="pgs-out-${sec.id}">${sec.pages} pgs</span></div>
+      <input type="range" id="pgs-${sec.id}" min="8" max="600" step="8" value="${sec.pages}"
+        oninput="setMioloPages('${sec.id}',this.value)">
+    </div>
+    <div class="field" style="margin-top:10px">
+      <div class="field-label">Impressão</div>
+      <div class="pills">
+        <button class="pill${sec.imp==='1x1'?' on':''}" onclick="setMioloImp('${sec.id}','1x1')">1×1</button>
+        <button class="pill${sec.imp==='2x2'?' on':''}" onclick="setMioloImp('${sec.id}','2x2')">2×2</button>
+        <button class="pill${sec.imp==='4x4'?' on':''}" onclick="setMioloImp('${sec.id}','4x4')">4×4</button>
+        <button class="pill${sec.imp==='5x5'?' on':''}" onclick="setMioloImp('${sec.id}','5x5')">5×5 (com verniz de máquina)</button>
+      </div>
+    </div>`;
     cont.appendChild(div);
   });
   updateMioloTotal();
 }
 
-function setMioloPaper(id,paper){const s=state.miolo.find(s=>s.id===id);if(!s)return;s.paper=paper;renderMiolo();update();}
-function setMioloPages(id,v){const s=state.miolo.find(s=>s.id===id);if(!s)return;s.pages=+v;const el=document.getElementById('pgs-out-'+id);if(el)el.textContent=v+' pgs';updateMioloTotal();update();}
-function setMioloImp(id,imp){const s=state.miolo.find(s=>s.id===id);if(!s)return;s.imp=imp;renderMiolo();update();}
+function setMioloPaper(id,paper){
+  const s=state.miolo.find(s=>s.id===id);if(!s)return;
+  s.paper=paper;renderMiolo();update();
+}
+function setMioloPages(id,v){
+  const s=state.miolo.find(s=>s.id===id);if(!s)return;
+  s.pages=+v;
+  const el=document.getElementById('pgs-out-'+id);
+  if(el)el.textContent=v+' pgs';
+  updateMioloTotal();update();
+}
+function setMioloImp(id,imp){
+  const s=state.miolo.find(s=>s.id===id);if(!s)return;
+  s.imp=imp;renderMiolo();update();
+}
 function updateMioloTotal(){
   const total=state.miolo.reduce((a,s)=>a+(+s.pages||0),0);
   const el=document.getElementById('total-pgs-info');
-  if(el)el.innerHTML=`Total do miolo: <strong>${total} páginas</strong>`;
+  if(el) el.innerHTML=`Total do miolo: <strong>${total} páginas</strong>`;
 }
 
-// ─── UI HELPERS ───────────────────────────────────────────────────────────
+// ─── UI HELPERS ──────────────────────────────────────────────────────────
 
-function setPills(cid,val){document.querySelectorAll('#'+cid+' .pill').forEach(b=>b.classList.toggle('on',b.dataset.val===val));}
-function initPills(cid,key){
-  document.querySelectorAll('#'+cid+' .pill').forEach(b=>{
+function setPills(containerId,val){
+  document.querySelectorAll('#'+containerId+' .pill').forEach(b=>{
+    b.classList.toggle('on',b.dataset.val===val);
+  });
+}
+
+function initPills(containerId,stateKey){
+  document.querySelectorAll('#'+containerId+' .pill').forEach(b=>{
     b.addEventListener('click',()=>{
-      state[key]=b.dataset.val;setPills(cid,b.dataset.val);
-      if(key==='binding')onBindingChange();
-      if(key==='fmt')onFmtChange();
+      state[stateKey]=b.dataset.val;
+      setPills(containerId,b.dataset.val);
+      if(stateKey==='binding')onBindingChange();
+      if(stateKey==='fmt')onFmtChange();
       update();
     });
   });
@@ -744,84 +658,91 @@ function initPills(cid,key){
 function onBindingChange(){
   const isCDura=['capa_dura','capa_dura_lombada','capa_dura_suica'].includes(state.binding);
   document.getElementById('rev-block').style.display=isCDura?'':'none';
+  document.getElementById('rev-brochura-block').style.display=isCDura?'none':'';
   document.getElementById('papel-block').style.display=isCDura?'none':'';
   document.getElementById('pill-orelhas').style.display=isCDura?'none':'inline-flex';
-  if(isCDura){const el=document.getElementById('ac-orelhas');if(el)el.checked=false;state.acabamentos=state.acabamentos.filter(a=>a!=='orelhas');}
+  if(isCDura){
+    const el=document.getElementById('ac-orelhas');
+    if(el)el.checked=false;
+    state.acabamentos=state.acabamentos.filter(a=>a!=='orelhas');
+  }
 }
-function onFmtChange(){const n=document.getElementById('fmt-note');if(n)n.textContent=FMT[state.fmt]?.note||'';}
 
-const fmtBR=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const fmtK=n=>'R$ '+(n/1000).toFixed(0)+' mil';
-const fmtN=n=>n.toLocaleString('pt-BR');
+function onFmtChange(){
+  const note=document.getElementById('fmt-note');
+  if(note)note.textContent=FMT[state.fmt]?.note||'';
+}
 
-// ─── RENDER ───────────────────────────────────────────────────────────────
+function fmtBR(n){return'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtK(n){return'R$ '+(n/1000).toFixed(0)+' mil';}
+
+// ─── CÁLCULO E RENDER ────────────────────────────────────────────────────
 
 function update(){
+  const res=calcPrice(state);
   const Q=state.qty;
-  const r=calcPrice(state,Q);
 
-  // Tabela de preços — linha única
-  const tbody=document.getElementById('price-rows');
-  tbody.innerHTML=`<tr>
-    <td class="tiragem-val">${fmtN(Q)} un</td>
-    <td class="unit-val">${fmtBR(r.unit)}</td>
-    <td class="total-val">R$ ${fmtN(Math.round(r.unit*Q))}</td>
-    <td class="detail">${fmtK(r.fixed)}</td>
-    <td class="detail">R$ ${r.varC.toFixed(2)}</td>
-  </tr>`;
+  // Preço unitário e total
+  document.getElementById('unit-price').textContent=res.unit>0?fmtBR(res.unit):'—';
+  document.getElementById('total-price').textContent=res.unit>0?'R$ '+Math.round(res.unit*Q).toLocaleString('pt-BR'):'—';
+  document.getElementById('total-sub').textContent=res.unit>0?`fixo: ${fmtK(res.fixed)} · variável: R$ ${res.varC.toFixed(2)}/un`:'';
 
-  // Badge confiança
+  // Badge de confiança
   const fmtKey=state.fmt;
-  const inRange=['21x27.7','23x31','13.5x20.8','26x27'].includes(fmtKey);
-  document.getElementById('conf-badge').innerHTML=inRange
+  const inRange=['21x27.7','23x31','15.5x23','13.5x20.8'].includes(fmtKey);
+  const conf=document.getElementById('conf-badge');
+  conf.innerHTML=inRange
     ?'<span class="badge b-green">✓ Formato calibrado com dados reais</span>'
-    :'<span class="badge b-amber">⚠ Extrapolação — precisão menor para formatos não calibrados</span>';
+    :'<span class="badge b-amber">⚠ Extrapolação — precisão menor</span>';
 
-  // Composição
-  document.getElementById('comp-ref').textContent=`— tiragem de ${fmtN(Q)} un`;
-  document.getElementById('cost-ref').textContent=`— tiragem de ${fmtN(Q)} un`;
+  // Composição do orçamento
+  const sumEl=document.getElementById('sum-items');
   let sumHtml='';
-  for(const p of r.parts){
+  for(const p of res.parts){
     const pTotal=p.f+p.v*Q;
     sumHtml+=`<div class="sum-row"><span class="sum-key">${p.k}</span><span>${fmtK(pTotal)}</span></div>`;
   }
-  sumHtml+=`<div class="sum-row total"><span class="sum-key">Total</span><span>${fmtK(r.fixed+r.varC*Q)}</span></div>`;
-  document.getElementById('sum-items').innerHTML=sumHtml;
+  const grandTotal=res.fixed+res.varC*Q;
+  sumHtml+=`<div class="sum-row total"><span class="sum-key">Total</span><span>${fmtK(grandTotal)}</span></div>`;
+  sumEl.innerHTML=sumHtml;
 
-  // Barras
-  const varTotal=r.varC*Q;
-  const maxV=Math.max(r.fixed,varTotal,1);
+  // Barras custo fixo/variável
+  const varTotal=res.varC*Q;
+  const maxV=Math.max(res.fixed,varTotal,1);
   document.getElementById('bars').innerHTML=[
-    {l:'Custo fixo',v:r.fixed,c:'#1a6fb5'},
+    {l:'Custo fixo',v:res.fixed,c:'#1a6fb5'},
     {l:'Custo variável',v:varTotal,c:'#1a7a4e'}
   ].map(i=>`<div class="bar-row"><span class="bar-lbl">${i.l}</span><div class="bar-bg"><div class="bar-fill" style="width:${Math.round(i.v/maxV*100)}%;background:${i.c}"></div></div><span class="bar-val">${fmtK(i.v)}</span></div>`).join('');
 
-  drawCurve();
+  // Curva
+  drawCurve(res);
 
   // Referências
   const myRefs=REAL_QUOTES.filter(q=>q.fmt===state.fmt||q.bind===state.binding)
     .sort((a,b)=>Math.abs(a.q-Q)-Math.abs(b.q-Q)).slice(0,6);
   document.getElementById('refs').innerHTML=myRefs.length
     ?myRefs.map(q=>{
-      const est=calcPrice(state,q.q).unit;
-      const err=(est-q.r)/q.r*100;
+      const err=(res.unit-q.r)/q.r*100;
       const c=Math.abs(err)<5?'#1a7a4e':Math.abs(err)<12?'#9a6200':'#c0392b';
-      return`<div class="ref-row"><span class="ref-nm">${fmtN(q.q)} un — ${q.l}</span><span class="ref-pr">${fmtBR(q.r)}<span class="ref-err" style="color:${c}">${(err>=0?'+':'')+err.toFixed(1)}%</span></span></div>`;
+      return`<div class="ref-row"><span class="ref-nm">${q.q.toLocaleString('pt-BR')} un — ${q.l}</span><span class="ref-pr">${fmtBR(q.r)}<span class="ref-err" style="color:${c}">${(err>=0?'+':'')+err.toFixed(1)}%</span></span></div>`;
     }).join('')
-    :'<p class="note">Nenhuma referência para esta configuração.</p>';
+    :'<p class="note">Nenhuma referência para esta configuração de formato/encadernação.</p>';
 }
 
-function drawCurve(){
+function drawCurve(baseRes){
   const canvas=document.getElementById('curve-canvas');
   const W=canvas.parentElement.clientWidth||680,H=130;
   canvas.width=W;canvas.height=H;
   const ctx=canvas.getContext('2d');
-  const allQ=[100,200,300,500,750,1000,1100,1200,1500,2000,2500,3000,3500,4000,5000,6000,8000,10000];
-  const prices=allQ.map(q=>calcPrice(state,q).unit);
+  const qtys=[100,200,300,500,750,1000,1200,1500,2000,2500,3000,3500,4000,5000,6000,7000,8000,10000];
+  const prices=qtys.map(q=>{
+    const s2={...state,qty:q};
+    return calcPrice(s2).unit;
+  });
   const maxP=Math.max(...prices),minP=Math.min(...prices);
-  const pad={l:52,r:14,t:12,b:22};
+  const pad={l:50,r:14,t:12,b:22};
   const pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
-  const xp=i=>pad.l+i/(allQ.length-1)*pw;
+  const xp=i=>pad.l+i/(qtys.length-1)*pw;
   const yp=v=>pad.t+(1-(v-minP)/(maxP-minP||1))*ph;
 
   ctx.clearRect(0,0,W,H);
@@ -835,140 +756,26 @@ function drawCurve(){
   prices.forEach((p,i)=>ctx.lineTo(xp(i),yp(p)));
   ctx.stroke();
 
-  // Ponto da tiragem atual
-  const Q=state.qty;
-  const qPriceIdx=allQ.reduce((a,v,i)=>Math.abs(v-Q)<Math.abs(allQ[a]-Q)?i:a,0);
-  const qPrice=calcPrice(state,Q).unit;
-  // posição X interpolada
-  const qXfrac=(Q-allQ[0])/(allQ[allQ.length-1]-allQ[0]);
-  const cx=pad.l+qXfrac*pw;
-  const cy=yp(qPrice);
-  ctx.beginPath();ctx.arc(cx,cy,6,0,Math.PI*2);ctx.fillStyle='#1a6fb5';ctx.fill();
-  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx,cy,3,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#1a1916';ctx.font='bold 11px sans-serif';
-  const right=cx>W*0.70;
-  ctx.textAlign=right?'right':'left';
-  ctx.fillText(fmtBR(qPrice),cx+(right?-9:9),cy-7);
-
+  const ci=qtys.findIndex(q=>q>=state.qty);
+  if(ci>=0){
+    const cx=xp(ci),cy=yp(prices[ci]);
+    ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);ctx.fillStyle='#1a6fb5';ctx.fill();
+    ctx.fillStyle='#1a1916';ctx.font='bold 11px sans-serif';
+    ctx.textAlign=cx>W*0.65?'right':'left';
+    ctx.fillText(fmtBR(prices[ci]),cx+(cx>W*0.65?-8:8),cy-7);
+  }
   ctx.fillStyle='#a09c96';ctx.font='10px sans-serif';ctx.textAlign='center';
-  [500,1000,2000,5000,6000].forEach(q=>{
-    const frac=(q-allQ[0])/(allQ[allQ.length-1]-allQ[0]);
-    ctx.fillText(q>=1000?(q/1000)+'k':q,pad.l+frac*pw,H-4);
+  [500,1000,2000,5000,10000].forEach(q=>{
+    const idx=qtys.indexOf(q);if(idx<0)return;
+    ctx.fillText(q>=1000?(q/1000)+'k':q,xp(idx),H-4);
   });
   ctx.textAlign='right';
   [[minP,'R$'+Math.round(minP)],[maxP,'R$'+Math.round(maxP)]].forEach(([v,lbl])=>{
     ctx.fillText(lbl,pad.l-3,yp(v)+3);
   });
 
-  document.getElementById('curve-note').textContent=
-    `${fmtN(Q)} un × ${fmtBR(qPrice)} = R$ ${fmtN(Math.round(qPrice*Q))}`;
-}
-
-// ─── GERAR PDF ────────────────────────────────────────────────────────────
-
-function gerarPDF(){
-  const s=state;
-  const titulo=document.getElementById('titulo').value||'Sem título';
-  const fsc=document.getElementById('fsc-btn').classList.contains('on')?'Sim':'Não';
-  const isbn=document.getElementById('isbn-btn').classList.contains('on')?'Sim':'Não';
-  const fmt=FMT[s.fmt];
-  const isCDura=['capa_dura','capa_dura_lombada','capa_dura_suica'].includes(s.binding);
-  const bind=BINDING[s.binding]||BINDING.capa_dura;
-  const rev=isCDura?(s.rev):(s.papel);
-  const impCapaLabel=s.imp_capa.replace('x','×');
-  const tiragens=[s.qty];
-  const today=new Date().toLocaleDateString('pt-BR');
-
-  const acLabel=s.acabamentos.map(k=>ACABAMENTOS[k]?.label||k).join('; ')||'—';
-  const gd=GUARDAS[s.guardas];
-
-  const mioloRows=s.miolo.map((sec,i)=>`
-    <tr>
-      <td>${i===0?`${s.miolo.length} seção${s.miolo.length>1?'s de miolo':' de miolo'}`:''}</td>
-      <td>${sec.imp.replace('x','×')}</td>
-      <td>${sec.paper}</td>
-      <td class="num">${sec.pages} págs</td>
-      <td>${fmt.label}</td>
-    </tr>`).join('');
-
-  const totalPgs=s.miolo.reduce((a,m)=>a+m.pages,0);
-
-  const priceRows=tiragens.map(q=>{
-    const r=calcPrice(s,q);
-    return`<tr>
-      <td>${fmtN(q)}</td>
-      <td class="num unit-v">${fmtBR(r.unit)}</td>
-      <td class="num total-v">R$ ${fmtN(Math.round(r.unit*q))}</td>
-      <td class="num">${fmtK(r.fixed)}</td>
-      <td class="num">R$ ${r.varC.toFixed(2)}</td>
-    </tr>`;
-  }).join('');
-
-  const html=`
-  <div class="prt">
-    <div class="prt-header">
-      <div>
-        <div class="prt-logo">Act Arte<small>Estimativa de orçamento · uso interno</small></div>
-      </div>
-      <div class="prt-meta">
-        Data: ${today}<br>
-        Formato: ${fmt.label}<br>
-        FSC: ${fsc} · ISBN: ${isbn}
-      </div>
-    </div>
-
-    <div class="prt-title">${titulo}</div>
-    <div class="prt-subtitle">Imagens para tratamento: ${s.imgs} · Total do miolo: ${totalPgs} páginas</div>
-
-    <div class="prt-section">
-      <div class="prt-section-hd">Capa</div>
-      <table class="prt-table">
-        <thead><tr><th>Componente</th><th>Impressão</th><th>Material</th><th class="num">Formato</th><th>Acabamentos</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>${bind.label}</td>
-            <td>${impCapaLabel}</td>
-            <td>${rev}</td>
-            <td class="num">${fmt.label}</td>
-            <td>${acLabel}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="prt-section">
-      <div class="prt-section-hd">Miolo</div>
-      <table class="prt-table">
-        <thead><tr><th>Componente</th><th>Impressão</th><th>Papel</th><th class="num">Páginas</th><th>Formato</th></tr></thead>
-        <tbody>${mioloRows}</tbody>
-      </table>
-    </div>
-
-    <div class="prt-section">
-      <div class="prt-section-hd">Guardas</div>
-      <table class="prt-table">
-        <thead><tr><th>Material</th><th>Formato</th></tr></thead>
-        <tbody><tr><td>${gd?.label||s.guardas}</td><td>${fmt.label}</td></tr></tbody>
-      </table>
-    </div>
-
-    <div class="prt-section">
-      <div class="prt-section-hd">Preços estimados por tiragem</div>
-      <table class="prt-price-table">
-        <thead><tr><th>Tiragem (un)</th><th>Preço / un (R$)</th><th>Total (R$)</th><th>Custo fixo</th><th>Variável / un</th></tr></thead>
-        <tbody>${priceRows}</tbody>
-      </table>
-    </div>
-
-    <div class="prt-footer">
-      ⚠ Estimativa baseada em ~45 propostas reais Ipsis (2022–2026), ~220 pontos de preço. Não substitui orçamento formal emitido pela gráfica. 
-      Valores sujeitos a alteração conforme análise de arquivo, cor e área dos acabamentos especiais.
-      Gerado em ${today}.
-    </div>
-  </div>`;
-
-  document.getElementById('print-area').innerHTML=html;
-  window.print();
+  const note=document.getElementById('curve-note');
+  if(note)note.textContent=`Ponto atual: ${state.qty.toLocaleString('pt-BR')} unidades × ${fmtBR(baseRes.unit)} = R$ ${Math.round(baseRes.unit*state.qty).toLocaleString('pt-BR')}`;
 }
 
 // ─── INICIALIZAÇÃO ────────────────────────────────────────────────────────
@@ -982,16 +789,10 @@ document.querySelectorAll('.sec-hd').forEach(hd=>{
   });
 });
 
-// Tiragem slider
-document.getElementById('qty').addEventListener('input',e=>{
-  state.qty=+e.target.value;
-  document.getElementById('qty-out').textContent=state.qty.toLocaleString('pt-BR')+' ex';
-  update();
-});
-
 initPills('fmt-pills','fmt');
 initPills('binding-pills','binding');
 initPills('rev-pills','rev');
+initPills('rev-brochura-pills','rev_brochura');
 initPills('papel-pills','papel');
 initPills('impc-pills','imp_capa');
 initPills('guardas-pills','guardas');
@@ -1001,6 +802,11 @@ initPills('guardas-pills','guardas');
   btn.addEventListener('click',()=>btn.classList.toggle('on'));
 });
 
+document.getElementById('qty').addEventListener('input',e=>{
+  state.qty=+e.target.value;
+  document.getElementById('qty-out').textContent=state.qty.toLocaleString('pt-BR')+' ex';
+  update();
+});
 document.getElementById('imgs').addEventListener('input',e=>{
   state.imgs=+e.target.value;
   document.getElementById('imgs-out').textContent=state.imgs+' imagens';
